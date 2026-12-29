@@ -8,18 +8,12 @@ import io.ktor.client.request.request
 import io.ktor.client.statement.HttpResponse
 import io.ktor.http.HttpMethod
 import io.ktor.serialization.kotlinx.json.json
-import kotlinx.serialization.json.Json
 
 open class BaseApiClient {
     protected val client: HttpClient =
         HttpClient(CIO) {
             install(ContentNegotiation) {
-                json(
-                    Json {
-                        ignoreUnknownKeys = true
-                        encodeDefaults = true
-                    },
-                )
+                json(ApiJson.default)
             }
         }
 }
